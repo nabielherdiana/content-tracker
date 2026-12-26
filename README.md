@@ -1,70 +1,23 @@
 # Content Tracker
 
-Production-ready web app untuk content creator high-workload (40+ konten/bulan) dengan dashboard operasional, task management, custom fields dinamis, dan AI import workflow.
+Aplikasi web untuk merencanakan dan memantau produksi konten, dari ide sampai terbit. Saya membuatnya untuk kreator yang mengerjakan lebih dari 40 konten per bulan.
 
-## Live Website
+Situs: [aicontenttracker.netlify.app](https://aicontenttracker.netlify.app) (masuk dengan akun Google)
 
-- Production URL: [http://aicontenttracker.netlify.app](http://aicontenttracker.netlify.app)
+## Yang bisa dilakukan
 
-## Stack
+- Melihat daftar konten sebagai tabel, kartu, atau kanban, lengkap dengan pencarian, filter, dan urutan
+- Menambah kolom sendiri: teks, angka, tanggal, pilihan, ya/tidak, atau tautan
+- Mengubah status banyak konten sekaligus
+- Memantau tenggat hari ini, minggu ini, dan yang sudah lewat di dashboard
+- Menempel catatan bebas, lalu AI menyusunnya menjadi daftar konten. Hasilnya bisa diperiksa dan diubah sebelum disimpan
+- Memakai bahasa Indonesia atau Inggris, tema terang atau gelap
 
-- Next.js App Router + TypeScript strict
-- Tailwind CSS + shadcn/ui + Lucide
-- Supabase (Auth + Database)
-- React Hook Form + Zod
-- TanStack Table
-- Recharts
-- OpenAI-compatible AI parser abstraction (+ Google fallback)
+## Dibuat dengan
 
-## Fitur Utama
+Next.js, TypeScript, Tailwind CSS, shadcn/ui, Supabase (login dan database), Zod, TanStack Table, dan Recharts. Fitur AI memakai API yang kompatibel dengan OpenAI, dengan Google Gemini sebagai cadangan.
 
-- Auth wajib login (Google OAuth via Supabase)
-- Route protection `/dashboard`, `/tasks`, `/ai-import`, `/settings`
-- Dashboard KPI: total, progress bulanan, due today/week, overdue, status breakdown
-- CRUD task lengkap: create, read, update, delete, duplicate
-- Bulk update status task
-- Task views: table, card, kanban
-- Search, filter, sort
-- Task detail + activity log
-- Custom fields dinamis dari UI (text, textarea, number, date, select, multi-select, boolean, url)
-- AI prompt import dengan flow parse -> preview/edit -> save
-- AI action mode: `create_one`, `create_many`, `update_existing`
-- AI prompt logs
-- i18n dasar (ID/EN) + language switcher
-- Theme toggle (light/dark/system) + persistence
-
-## Struktur Folder
-
-```txt
-src/
-  app/
-    (auth)/login
-    (dashboard)/dashboard
-    (dashboard)/tasks
-    (dashboard)/ai-import
-    (dashboard)/settings
-    api/ai/parse
-    auth/callback
-  components/
-    providers/
-    shared/
-    ui/
-  features/
-    ai-import/
-    auth/
-    content/
-    custom-fields/
-    dashboard/
-    settings/
-  lib/
-    ai/
-    i18n/
-    supabase/
-  types/
-  validations/
-```
-
-## Database Setup (Supabase)
+## Menyiapkan database (Supabase)
 
 1. Buka Supabase Project -> SQL Editor.
 2. Jalankan file schema:
@@ -85,7 +38,7 @@ Tabel utama:
 - `activity_logs`
 - `ai_prompt_logs`
 
-## Environment Variables
+## Environment variables
 
 Copy `.env.example` ke `.env.local` lalu isi nilainya.
 
@@ -116,7 +69,7 @@ Catatan provider AI:
 - Jika `OPENAI_API_KEY` diisi, parser akan mencoba provider OpenAI-compatible lebih dulu.
 - Jika ingin full Gemini, kosongkan `OPENAI_API_KEY` dan isi `GOOGLE_GENERATIVE_AI_API_KEY`.
 
-## Google OAuth Setup (Supabase Auth)
+## Login Google (Supabase Auth)
 
 1. Google Cloud Console:
    - Buat OAuth Client ID (Web application)
@@ -128,7 +81,7 @@ Catatan provider AI:
    - Site URL local: `http://localhost:3000`
    - Tambahkan redirect URL production
 
-## Jalankan Lokal
+## Menjalankan di komputer sendiri
 
 ```bash
 npm install
@@ -168,7 +121,7 @@ Akses:
    - Authorized redirect URI: `https://<netlify-domain>/auth/callback`
 7. Trigger deploy.
 
-## Checklist Sebelum Deploy Netlify
+## Sebelum deploy ke Netlify
 
 Jalankan ini di lokal sebelum push:
 
@@ -183,7 +136,7 @@ Checklist:
 - Variable `NEXT_PUBLIC_SITE_URL` mengarah ke domain production.
 - Jika pakai Gemini saja, `OPENAI_API_KEY` dikosongkan.
 
-## Custom Domain
+## Domain sendiri
 
 1. Tambahkan custom domain di Vercel/Netlify.
 2. Arahkan DNS di registrar:
@@ -194,20 +147,7 @@ Checklist:
    - Supabase Auth redirect URLs
    - Google OAuth authorized redirect URIs
 
-## Security Checklist
+## Keamanan
 
-- Jangan expose service role key ke client.
-- Gunakan anon key hanya di frontend.
-- RLS aktif untuk seluruh tabel user data.
-- Semua write action server-side tervalidasi Zod.
-- AI endpoint harus login dulu.
-
-## Future Roadmap
-
-- Multi-user team roles
-- Attachment upload (Supabase Storage)
-- Calendar planner
-- Internal comments
-- AI brief rewriting + suggestion engine
-- WhatsApp/Telegram reminders
-- Recurring content template engine
+- Jangan pernah menaruh service role key Supabase di sisi client. Frontend hanya memakai anon key.
+- Row Level Security aktif di tabel data pengguna, dan endpoint AI hanya bisa dipakai setelah login.
